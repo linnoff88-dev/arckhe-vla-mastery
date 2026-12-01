@@ -1,8 +1,8 @@
 ï»¿# VLA Mastery ê¢â¬â Vision-Language-Action: Da Teoria aos RobêÂ´s que Agem
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -18,6 +18,6 @@ Site: https://linnoff88-dev.github.io/arckhe-/ êÂ· Parte do [ARCKHÉ AI](ht
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
