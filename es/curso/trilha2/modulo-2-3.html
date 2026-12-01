@@ -2,6 +2,7 @@
 
 <html class="dark" lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Simuladores: MuJoCo, Isaac Sim, Habitat — VLA Mastery</title>
@@ -16,7 +17,7 @@
       theme: { extend: {
         fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
         colors: {
-          primary: '#FACC15',
+          primary: '#6C67BD',
           dark: { 600:'#374151', 700:'#1f2937', 800:'#1a1f2e', 900:'#111827', 950:'#0b0f1a' },
         },
       }},
@@ -48,8 +49,8 @@
     html:not(.dark) .text-emerald-400 { color: #059669; }
     html:not(.dark) .text-blue-400 { color: #2563eb; }
     html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
-    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
     @media (prefers-reduced-motion: reduce) {
@@ -57,9 +58,9 @@
       html { scroll-behavior: auto; }
     }
   </style>
-<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha2/modulo-2-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha2/modulo-2-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha2/modulo-2-3.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/arckhe-/curso/trilha2/modulo-2-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/arckhe-/en/curso/trilha2/modulo-2-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/arckhe-/es/curso/trilha2/modulo-2-3.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body class="min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha2/modulo-2-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-2-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<body class="min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha2/modulo-2-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-2-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
 <nav class="nav-blur fixed top-0 left-0 right-0 z-50 border-b border-dark-600 light-border-gray-200 dark:bg-dark-900/80 bg-white/80">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex items-center justify-between h-16">
@@ -119,29 +120,29 @@
 <svg aria-label="Entornos de simulación paralelos que alimentan una política compartida" class="w-full h-auto" font-family="Inter,sans-serif" role="img" viewbox="0 0 760 250">
 <defs>
 <filter id="m23-glow"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter>
-<lineargradient id="m23-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3b82f6"></stop><stop offset="1" stop-color="#38bdf8"></stop></lineargradient>
+<lineargradient id="m23-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3b82f6"></stop><stop offset="1" stop-color="#697B93"></stop></lineargradient>
 <pattern height="22" id="m23-dots" patternunits="userSpaceOnUse" width="22"><circle cx="1.5" cy="1.5" fill="#3b82f6" opacity="0.12" r="1.2"></circle></pattern>
 </defs>
 <rect fill="url(#m23-dots)" height="250" width="760" x="0" y="0"></rect>
 <text fill="#e5e7eb" font-size="16" font-weight="800" text-anchor="middle" x="380" y="32">N entornos paralelos en la GPU → una política</text>
 <g>
-<rect fill="#0b0f1a" height="40" rx="9" stroke="#38bdf8" stroke-width="2" width="120" x="40" y="60"></rect><text fill="#94a3b8" font-size="12" text-anchor="middle" x="100" y="85">entorno 1</text>
-<rect fill="#0b0f1a" height="40" rx="9" stroke="#38bdf8" stroke-width="2" width="120" x="40" y="110"></rect><text fill="#94a3b8" font-size="12" text-anchor="middle" x="100" y="135">entorno 2</text>
-<rect fill="#0b0f1a" height="40" rx="9" stroke="#38bdf8" stroke-width="2" width="120" x="40" y="160"></rect><text fill="#94a3b8" font-size="12" text-anchor="middle" x="100" y="185">entorno 3</text>
+<rect fill="#0b0f1a" height="40" rx="9" stroke="#697B93" stroke-width="2" width="120" x="40" y="60"></rect><text fill="#94a3b8" font-size="12" text-anchor="middle" x="100" y="85">entorno 1</text>
+<rect fill="#0b0f1a" height="40" rx="9" stroke="#697B93" stroke-width="2" width="120" x="40" y="110"></rect><text fill="#94a3b8" font-size="12" text-anchor="middle" x="100" y="135">entorno 2</text>
+<rect fill="#0b0f1a" height="40" rx="9" stroke="#697B93" stroke-width="2" width="120" x="40" y="160"></rect><text fill="#94a3b8" font-size="12" text-anchor="middle" x="100" y="185">entorno 3</text>
 <text fill="#94a3b8" font-size="12" text-anchor="middle" x="100" y="225">… env N</text>
 </g>
 <rect fill="#0b0f1a" filter="url(#m23-glow)" height="70" rx="14" stroke="#3b82f6" stroke-width="2" width="160" x="320" y="95"></rect>
 <rect fill="none" height="70" rx="14" stroke="#3b82f6" stroke-width="2" width="160" x="320" y="95"></rect>
-<text fill="#38bdf8" font-size="14" font-weight="700" text-anchor="middle" x="400" y="125">Política</text>
+<text fill="#697B93" font-size="14" font-weight="700" text-anchor="middle" x="400" y="125">Política</text>
 <text fill="#94a3b8" font-size="11" text-anchor="middle" x="400" y="145">batched rollout</text>
 <g stroke="url(#m23-grad)" stroke-width="2">
 <line x1="160" x2="318" y1="80" y2="120"></line><line x1="160" x2="318" y1="130" y2="130"></line><line x1="160" x2="318" y1="180" y2="140"></line>
 </g>
-<rect fill="#0b0f1a" height="70" rx="14" stroke="#38bdf8" stroke-width="2" width="130" x="600" y="95"></rect>
-<text fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle" x="665" y="125">Update</text>
+<rect fill="#0b0f1a" height="70" rx="14" stroke="#697B93" stroke-width="2" width="130" x="600" y="95"></rect>
+<text fill="#697B93" font-size="13" font-weight="700" text-anchor="middle" x="665" y="125">Update</text>
 <text fill="#94a3b8" font-size="11" text-anchor="middle" x="665" y="145">grad / RL</text>
-<line stroke="url(#m23-grad)" stroke-width="2.5" x1="480" x2="598" y1="130" y2="130"></line><polygon fill="#38bdf8" points="598,130 590,126 590,134"></polygon>
-<path d="M665 165 C665 215, 400 215, 400 167" fill="none" stroke="#38bdf8" stroke-dasharray="5 5" stroke-width="2"></path><polygon fill="#38bdf8" points="400,167 396,177 404,177"></polygon>
+<line stroke="url(#m23-grad)" stroke-width="2.5" x1="480" x2="598" y1="130" y2="130"></line><polygon fill="#697B93" points="598,130 590,126 590,134"></polygon>
+<path d="M665 165 C665 215, 400 215, 400 167" fill="none" stroke="#697B93" stroke-dasharray="5 5" stroke-width="2"></path><polygon fill="#697B93" points="400,167 396,177 404,177"></polygon>
 </svg>
 </div>
 <!-- TÓPICO 1 -->

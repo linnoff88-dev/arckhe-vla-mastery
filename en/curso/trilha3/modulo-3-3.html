@@ -2,6 +2,7 @@
 
 <html class="dark" lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Module 3.3 — Hybrid Architectures — VLA Mastery</title>
@@ -16,7 +17,7 @@
       theme: { extend: {
         fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
         colors: {
-          primary: '#FACC15',
+          primary: '#6C67BD',
           dark: { 600:'#374151', 700:'#1f2937', 800:'#1a1f2e', 900:'#111827', 950:'#0b0f1a' },
         },
       }},
@@ -48,8 +49,8 @@
     html:not(.dark) .text-emerald-400 { color: #059669; }
     html:not(.dark) .text-blue-400 { color: #2563eb; }
     html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
-    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
     @media (prefers-reduced-motion: reduce) {
@@ -57,9 +58,9 @@
       html { scroll-behavior: auto; }
     }
   </style>
-<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/arckhe-/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/arckhe-/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/arckhe-/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body class="min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha3/modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body class="min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha3/modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
 <nav class="nav-blur fixed top-0 left-0 right-0 z-50 border-b border-dark-600 light-border-gray-200 dark:bg-dark-900/80 bg-white/80">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex items-center justify-between h-16">
@@ -119,8 +120,8 @@
 <div class="rounded-2xl border border-purple-500/30 dark:bg-dark-900/40 light-bg-gray-50 p-5 mb-12">
 <svg aria-label="Decision flow: an LLM planner breaks down the instruction into a queue of skills that the VLA executor consumes, with failure feedback triggering replanning" class="w-full h-auto" font-family="Inter,sans-serif" role="img" viewbox="0 0 880 320">
 <defs>
-<lineargradient id="m33-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#a855f7"></stop><stop offset="1" stop-color="#38bdf8"></stop></lineargradient>
-<marker id="m33-arrow" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0 0 L8 3 L0 6 Z" fill="#38bdf8"></path></marker>
+<lineargradient id="m33-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#a855f7"></stop><stop offset="1" stop-color="#697B93"></stop></lineargradient>
+<marker id="m33-arrow" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0 0 L8 3 L0 6 Z" fill="#697B93"></path></marker>
 </defs>
 <rect fill="#0b0f1a" height="320" opacity="0.35" rx="18" width="880" x="0" y="0"></rect>
 <!-- LLM planner -->
@@ -134,11 +135,11 @@
 <path d="M240 100 L300 100" marker-end="url(#m33-arrow)" stroke="url(#m33-grad)" stroke-width="2.5"></path>
 <!-- skill queue -->
 <g transform="translate(310,40)">
-<rect fill="#0b0f1a" height="120" rx="14" stroke="#38bdf8" stroke-width="2" width="200" x="0" y="0"></rect>
-<text fill="#38bdf8" font-size="14" font-weight="800" text-anchor="middle" x="100" y="28">SKILLS QUEUE</text>
-<rect fill="#38bdf8" height="20" opacity="0.25" rx="5" width="156" x="22" y="42"></rect><text fill="#e0f2fe" font-size="10" text-anchor="middle" x="100" y="57">1. pick up a cup</text>
-<rect fill="#38bdf8" height="20" opacity="0.25" rx="5" width="156" x="22" y="68"></rect><text fill="#e0f2fe" font-size="10" text-anchor="middle" x="100" y="83">2. put it in the sink</text>
-<rect fill="#38bdf8" height="20" opacity="0.25" rx="5" width="156" x="22" y="94"></rect><text fill="#e0f2fe" font-size="10" text-anchor="middle" x="100" y="109">3. clean the surface</text>
+<rect fill="#0b0f1a" height="120" rx="14" stroke="#697B93" stroke-width="2" width="200" x="0" y="0"></rect>
+<text fill="#697B93" font-size="14" font-weight="800" text-anchor="middle" x="100" y="28">SKILLS QUEUE</text>
+<rect fill="#697B93" height="20" opacity="0.25" rx="5" width="156" x="22" y="42"></rect><text fill="#e0f2fe" font-size="10" text-anchor="middle" x="100" y="57">1. pick up a cup</text>
+<rect fill="#697B93" height="20" opacity="0.25" rx="5" width="156" x="22" y="68"></rect><text fill="#e0f2fe" font-size="10" text-anchor="middle" x="100" y="83">2. put it in the sink</text>
+<rect fill="#697B93" height="20" opacity="0.25" rx="5" width="156" x="22" y="94"></rect><text fill="#e0f2fe" font-size="10" text-anchor="middle" x="100" y="109">3. clean the surface</text>
 </g>
 <path d="M510 100 L570 100" marker-end="url(#m33-arrow)" stroke="url(#m33-grad)" stroke-width="2.5"></path>
 <!-- VLA executor -->
@@ -150,7 +151,7 @@
 <text fill="#e9d5ff" font-size="10" text-anchor="middle" x="100" y="100">continuous control</text>
 </g>
 <!-- feedback loop -->
-<path d="M680 160 Q680 260 140 260 Q120 260 120 180" fill="none" marker-end="url(#m33-arrow)" stroke="#38bdf8" stroke-dasharray="6 5" stroke-width="2"></path>
+<path d="M680 160 Q680 260 140 260 Q120 260 120 180" fill="none" marker-end="url(#m33-arrow)" stroke="#697B93" stroke-dasharray="6 5" stroke-width="2"></path>
 <text fill="#7dd3fc" font-size="11" font-weight="600" text-anchor="middle" x="430" y="252">failure feedback → replan (closed-loop)</text>
 </svg>
 </div>

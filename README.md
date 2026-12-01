@@ -1,23 +1,12 @@
-ï»¿# VLA Mastery ê¢â¬â Vision-Language-Action: Da Teoria aos RobêÂ´s que Agem
+[![arckhe-vla-mastery — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-vla-mastery/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# VLA Mastery — Vision-Language-Action: Da Teoria aos Robôs que Agem
 
+Curso completo e avançado sobre modelos **Vision-Language-Action (VLA)** e IA Incorporada para Robótica.
 
-Curso completo e avanêÂ§ado sobre modelos **Vision-Language-Action (VLA)** e IA Incorporada para RobêÂ³tica.
+- **3 trilhas · 18 módulos · 108 tópicos** · conteúdo em PT atualizado em out/2026
+- Trilha 1 — Fundamentos da IA Incorporada (RT-1→π0.7, behavior cloning, diffusion policy/flow matching, tokenização FAST)
+- Trilha 2 — Ferramentas e Aplicação Técnica (PyTorch, LeRobot 0.6, MuJoCo/Isaac, ROS 2 Lyrical, hardware, datasets)
+- Trilha 3 — Avançado e Estratégico (sim-to-real, humanoides/GR00T/Helix, arquiteturas híbridas, mercado de 2026, fronteira 2026-2030)
 
-- **3 trilhas êÂ· 18 mêÂ³dulos êÂ· 108 têÂ³picos** êÂ· conteêÂºdo em PT atualizado em out/2026
-- Trilha 1 ê¢â¬â Fundamentos da IA Incorporada (RT-1ê¢â âêâ¬0.7, behavior cloning, diffusion policy/flow matching, tokenizaêÂ§êÂ£o FAST)
-- Trilha 2 ê¢â¬â Ferramentas e AplicaêÂ§êÂ£o TêÂ©cnica (PyTorch, LeRobot 0.6, MuJoCo/Isaac, ROS 2 Lyrical, hardware, datasets)
-- Trilha 3 ê¢â¬â AvanêÂ§ado e EstratêÂ©gico (sim-to-real, humanoides/GR00T/Helix, arquiteturas hêÂ­bridas, mercado de 2026, fronteira 2026-2030)
-
-Site: https://linnoff88-dev.github.io/arckhe-/ êÂ· Parte do [ARCKHÉ AI](https://ARCKHÉ AI).
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+Site: https://linnoff88-dev.github.io/arckhe-vla-mastery/ · Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-vla-mastery).
