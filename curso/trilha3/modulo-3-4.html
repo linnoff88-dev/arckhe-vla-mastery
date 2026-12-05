@@ -1,18 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 3.4 — Aplicações — VLA Mastery</title>
-<meta content="Aplicações de robótica generalista: manufatura, logística (Covariant, Symbotic), saúde, agro, serviços domésticos e as barreiras reais de adoçêo." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 3.4 — Aplicações — VLA Mastery</title> <meta content="Aplicações de robótica generalista: manufatura, logística (Covariant, Symbotic), saúde, agro, serviços domésticos e as barreiras reais de adoção." name="description"> <link href="https://fonts.googleapis.com" rel="preconnect"> <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: {
         fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
@@ -21,302 +38,7 @@
           dark: { 600:'#374151', 700:'#1f2937', 800:'#1a1f2e', 900:'#111827', 950:'#0b0f1a' },
         },
       }},
-    };
-  </script>
-<style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    html { scroll-behavior: smooth; }
-    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    .dark body { background-color: #111827; color: #e5e7eb; }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    html:not(.dark) body { background-color: #f8fafc; color: #111827; }
-    html:not(.dark) .light-bg-white { background-color: #ffffff; }
-    html:not(.dark) .light-bg-gray-50 { background-color: #f9fafb; }
-    html:not(.dark) .light-bg-gray-100 { background-color: #f3f4f6; }
-    html:not(.dark) .light-text-gray-900 { color: #111827; }
-    html:not(.dark) .light-text-gray-700 { color: #374151; }
-    html:not(.dark) .light-text-gray-600 { color: #4b5563; }
-    html:not(.dark) .light-text-gray-500 { color: #6b7280; }
-    html:not(.dark) .light-border-gray-200 { border-color: #e5e7eb; }
-    html:not(.dark) .light-border-gray-300 { border-color: #d1d5db; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-    @media (prefers-reduced-motion: reduce) {
-      svg[role="img"] * { animation: none !important; }
-      html { scroll-behavior: auto; }
-    }
-  </style>
-<link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/curso/trilha3/modulo-3-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/en/curso/trilha3/modulo-3-4.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/es/curso/trilha3/modulo-3-4.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha3/modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="nav-blur fixed top-0 left-0 right-0 z-50 border-b border-dark-600 light-border-gray-200 dark:bg-dark-900/80 bg-white/80">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex items-center justify-between h-16">
-<div class="flex items-center gap-3">
-<a class="flex items-center gap-2" href="../../">
-<span class="text-xl">🦾</span>
-<span class="text-lg font-bold dark:text-white light-text-gray-900 hidden sm:inline">VLA Mastery</span>
-</a>
-<span class="dark:text-gray-600 light-text-gray-400">|</span>
-<a class="text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="hidden md:flex items-center gap-1">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold dark:text-gray-300 light-text-gray-600 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/">Trilha 1</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold dark:text-gray-300 light-text-gray-600 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/">Trilha 2</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10 transition-colors" href="../trilha3/">Trilha 3</a>
-<button aria-label="Alternar tema" class="ml-2 p-2 rounded-lg dark:text-gray-400 light-text-gray-500 hover:bg-gray-200 dark:hover:bg-dark-700 transition-colors" id="theme-toggle">
-<svg class="w-5 h-5 hidden dark:block" fill="none" id="icon-sun" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
-<svg class="w-5 h-5 block dark:hidden" fill="none" id="icon-moon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
-</button>
-</div>
-<div class="flex items-center gap-2 md:hidden">
-<button aria-label="Alternar tema" class="p-2 rounded-lg dark:text-gray-400 light-text-gray-500" id="theme-toggle-mobile">
-<svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
-<svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
-</button>
-<button class="p-2 rounded-lg dark:text-gray-400 light-text-gray-500" id="mobile-menu-btn"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
-</div>
-</div>
-<div class="hidden md:hidden pb-4 border-t border-dark-600 light-border-gray-200 mt-2 pt-4" id="mobile-menu">
-<div class="flex flex-col gap-3">
-<a class="text-sm font-medium dark:text-gray-300 light-text-gray-600" href="../">← Mapa do curso</a>
-<a class="text-sm font-medium text-emerald-400" href="../trilha1/">Trilha 1 — Fundamentos</a>
-<a class="text-sm font-medium text-blue-400" href="../trilha2/">Trilha 2 — Ferramentas</a>
-<a class="text-sm font-medium text-purple-400" href="../trilha3/">Trilha 3 — Avançado</a>
-<a class="text-sm font-medium text-sky-400" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-</div>
-</div>
-</nav>
-<header class="pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br dark:from-purple-900/30 dark:via-dark-900 dark:to-dark-900 border-b border-dark-600 light-border-gray-200">
-<div class="max-w-6xl mx-auto">
-<a class="text-sm dark:text-gray-500 light-text-gray-500 hover:text-purple-400 mb-4 inline-block" href="index.html">← Voltar à Trilha 3</a>
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-bold rounded-full mb-4">MÓDULO 3.4</span>
-<h1 class="text-3xl sm:text-4xl font-extrabold dark:text-white light-text-gray-900 mb-4">🏭 Aplicações: Manufatura, Logística, Saúde, Agro</h1>
-<p class="text-lg dark:text-gray-400 light-text-gray-600 max-w-3xl">A pergunta que separa pesquisa de negócio: onde a robótica generalista já fecha o ROI, onde está prestes a fechar e onde ainda é promessa. Um mapa de maturidade por setor.</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Tópicos</div></div>
-<div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-purple-400">~40</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Minutos</div></div>
-<div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-purple-400">Interm.</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Nível</div></div>
-<div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-purple-400">Estrat.</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Tipo</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<h2 class="text-2xl sm:text-3xl font-bold dark:text-white light-text-gray-900 mb-10">Conteúdo detalhado</h2>
-<!-- SVG: matriz setores x maturidade -->
-<div class="rounded-2xl border border-purple-500/30 dark:bg-dark-900/40 light-bg-gray-50 p-5 mb-12">
-<svg aria-label="Matriz de maturidade por setor: logística e manufatura mais maduras, agro e saúde no meio, doméstico ainda emergente" class="w-full h-auto" font-family="Inter,sans-serif" role="img" viewbox="0 0 880 320">
-<defs>
-<lineargradient id="m34-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#697B93"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-</defs>
-<rect fill="#0b0f1a" height="320" opacity="0.35" rx="18" width="880" x="0" y="0"></rect>
-<!-- axes -->
-<line stroke="#64748b" stroke-width="1.5" x1="120" x2="120" y1="40" y2="280"></line>
-<line stroke="#64748b" stroke-width="1.5" x1="120" x2="820" y1="280" y2="280"></line>
-<text fill="#94a3b8" font-size="12" text-anchor="middle" x="120" y="28">valor potencial ↑</text>
-<text fill="#94a3b8" font-size="12" text-anchor="middle" x="470" y="306">maturidade de deploy →</text>
-<!-- bubbles: x=maturity, y=value -->
-<g font-size="12" font-weight="700">
-<circle cx="700" cy="120" fill="#697B93" opacity="0.35" r="40" stroke="#697B93" stroke-width="2"></circle><text fill="#e0f2fe" text-anchor="middle" x="700" y="124">Logística</text>
-<circle cx="600" cy="180" fill="#697B93" opacity="0.28" r="34" stroke="#697B93" stroke-width="2"></circle><text fill="#e0f2fe" text-anchor="middle" x="600" y="184">Manufatura</text>
-<circle cx="400" cy="160" fill="#a855f7" opacity="0.28" r="30" stroke="#a855f7" stroke-width="2"></circle><text fill="#f3e8ff" text-anchor="middle" x="400" y="164">Agro</text>
-<circle cx="350" cy="100" fill="#a855f7" opacity="0.3" r="32" stroke="#a855f7" stroke-width="2"></circle><text fill="#f3e8ff" text-anchor="middle" x="350" y="104">Saúde</text>
-<circle cx="220" cy="80" fill="#a855f7" opacity="0.22" r="44" stroke="#a855f7" stroke-dasharray="5 4" stroke-width="2"></circle><text fill="#f3e8ff" text-anchor="middle" x="220" y="84">Doméstico</text>
-</g>
-<text fill="#7dd3fc" font-size="10" text-anchor="middle" x="700" y="252">ROI já fecha</text>
-<text fill="#c4b5fd" font-size="10" text-anchor="middle" x="220" y="150">maior TAM, último a fechar</text>
-</svg>
-</div>
-<!-- TÓPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🔧 Manufatura: montagem, inspeçêo, cobots</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A manufatura é o setor mais maduro em automaçêo, mas tradicionalmente <strong class="text-purple-400">rígida</strong>: braços fixos reprogramados por engenheiros a cada mudança de produto. O VLA muda a equaçêo ao reduzir o custo de re-tasking — uma política generalista se adapta a um novo SKU com poucas demos em vez de semanas de integraçêo. <strong>Cobots</strong> colaborativos ampliam o uso para perto de humanos. Casos de humanoide em fábrica com fonte (todos segundo a imprensa): o Figure 02 trabalhou 11 meses na BMW Spartanburg (30 mil+ X3, 1.250 h, resultados de nov/2025) e o Figure 03 chegou lá em ~jun/2026; o Apptronik Apollo faz pilotos de movimentaçêo de material na Mercedes-Benz; o Atlas entra no RMAC da Hyundai em 2026 e na Metaplant da Geórgia só em 2028. Ressalva honesta: a maioria ainda é <strong>piloto</strong> ou tarefa estreita (sequenciamento de peças, caixas) — solda e estampagem seguem com braço industrial fixo.</p>
-<div class="dark:bg-blue-900/20 light-bg-white rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">📊 ROI e ciclos de retorno</h3>
-<ul class="space-y-2 dark:text-gray-300 light-text-gray-700">
-<li><strong>Payback</strong> — calcule com o seu TCO real (tópico 6); números "típicos" de payback circulam sem fonte verificável.</li>
-<li><strong>Re-tasking</strong> de semanas → dias é o ganho-chave do VLA sobre automaçêo clássica.</li>
-<li><strong>Inspeçêo visual</strong> aprendida pega defeitos sem programar regras por defeito.</li>
-</ul>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Cobot</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Robô colaborativo.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Payback</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Ciclo de retorno.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Flexibilidade</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Re-tasking barato.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Inspeçêo</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Detecçêo aprendida.</p></div>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">📦 Logística: bin picking, packing (Covariant, Symbotic)</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A logística é o <strong class="text-purple-400">killer app</strong> atual da manipulaçêo com IA. <strong>Bin picking</strong> — separar itens variados de caixas — combina alto volume, ambiente semiestruturado e ROI claro. <strong>Covariant</strong> construiu um foundation model (RFM-1) para picking; <strong>Symbotic</strong> e <strong>Amazon</strong> operam frotas em armazéns. É o setor onde a manipulaçêo com IA chegou mais perto da escala comercial. Em humanoides, segundo a imprensa (2025–2026): o <strong>Agility Digit</strong> moveu 100 mil+ caixas na GXO (Flowery Branch), opera na Schaeffler e na Toyota Canadá e, desde o acordo de dez/2025, no <strong>Mercado Libre</strong> em San Antonio (EUA), com plano de levar à América Latina; a Amazon testa o Digit no recolhimento de caixas vazias.</p>
-<div class="grid md:grid-cols-2 gap-6 mb-6">
-<div class="dark:bg-emerald-900/20 light-bg-white rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Por que funciona aqui</h4>
-<ul class="space-y-3 dark:text-gray-300 light-text-gray-700 text-sm">
-<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Ambiente <strong>semiestruturado</strong>: caixas, esteiras, iluminaçêo controlada.</span></li>
-<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Volume enorme amortiza o investimento rapidamente.</span></li>
-<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Falha tolerável: um item solto nêo é catástrofe.</span></li>
-</ul>
-</div>
-<div class="dark:bg-red-900/20 light-bg-white rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Onde ainda pena</h4>
-<ul class="space-y-3 dark:text-gray-300 light-text-gray-700 text-sm">
-<li class="flex gap-2"><span class="text-red-400">✗</span><span>Itens deformáveis (sacos, tecidos) e oclusêo densa.</span></li>
-<li class="flex gap-2"><span class="text-red-400">✗</span><span>Cauda longa de objetos raros e SKUs novos.</span></li>
-<li class="flex gap-2"><span class="text-red-400">✗</span><span>Throughput de pico ainda compete com humanos rápidos.</span></li>
-</ul>
-</div>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Bin picking</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Separar itens variados.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Covariant RFM</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Foundation p/ picking.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Symbotic</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Automaçêo de armazém.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Fulfillment</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Killer app comercial.</p></div>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🩺 Saúde/assistência: manipulaçêo delicada</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A saúde oferece margens altas e impacto humano direto — cirurgia assistida, manipulaçêo de tecidos, cuidado e assistência. Mas a exigência de <strong class="text-purple-400">segurança e confiabilidade</strong> é extrema, e a barreira regulatória, enorme. É um setor de <em>force control</em> fino, onde um erro nêo é tolerável e a certificaçêo domina o cronograma de adoçêo.</p>
-<div class="dark:bg-primary/10 light-bg-gray-50 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3">⚡ A tensêo central</h3>
-<p class="dark:text-gray-300 light-text-gray-700">VLAs sêo poderosos mas probabilísticos; a saúde exige garantias determinísticas. O caminho prático é <strong>autonomia supervisionada</strong> — o robô assiste, o humano mantém autoridade — antes de qualquer autonomia plena. Aprofundamos certificaçêo no Módulo 3.6.</p>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Cirurgia assistida</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Humano no comando.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Force control</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Manipulaçêo delicada.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Regulaçêo</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Barreira dominante.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Assistência</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Cuidado e mobilidade.</p></div>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🌾 Agro: colheita seletiva, fenotipagem</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">O agro vive uma escassez crônica de mêo de obra que cria demanda real. <strong class="text-purple-400">Colheita seletiva</strong> (frutas delicadas no ponto certo) e <strong>fenotipagem</strong> (medir plantas para melhoramento) sêo casos onde o robô agrega valor — mas o ambiente é <em>totalmente nêo estruturado</em>: luz variável, folhagem, oclusêo e objetos deformáveis. É o teste de generalizaçêo ao ar livre.</p>
-<div class="space-y-4 mb-6">
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">1</div>
-<div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"><h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Percepçêo robusta outdoor</h4><p class="dark:text-gray-400 light-text-gray-600 text-sm">Lidar com sol, sombra, vento e oclusêo de folhas — o oposto do armazém controlado.</p></div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">2</div>
-<div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"><h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Manipulaçêo delicada de deformáveis</h4><p class="dark:text-gray-400 light-text-gray-600 text-sm">Colher sem machucar o fruto exige controle de força fino e garras especializadas.</p></div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">3</div>
-<div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"><h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Variabilidade natural extrema</h4><p class="dark:text-gray-400 light-text-gray-600 text-sm">Cada planta é única; a generalizaçêo precisa cobrir uma cauda longa enorme.</p></div>
-</div>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Colheita seletiva</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Frutas no ponto.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Fenotipagem</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Medir plantas.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Outdoor</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Ambiente nêo estruturado.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Variabilidade</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Cauda longa natural.</p></div>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🏠 Serviços e doméstico: o mundo aberto</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">Cozinhar, limpar e arrumar casa é o <strong class="text-purple-400">maior mercado potencial</strong> — e o último a fechar tecnicamente. A casa é o ambiente <em>open-world</em> por excelência: cada lar é diferente, há objetos infinitos, e a tolerância a erro social (quebrar um objeto de valor afetivo) é baixíssima. É onde a generalizaçêo de fundo dos VLAs será mais testada.</p>
-<div class="bg-gradient-to-br dark:from-purple-900/30 dark:to-dark-800 light-bg-white rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-3">💡 Por que o doméstico vem por último</h3>
-<p class="dark:text-gray-300 light-text-gray-700">A dificuldade nêo é uma tarefa específica, é a <strong>cauda longa</strong>: cobrir a infinidade de configurações de lares e objetos. Por isso players de humanoides miram primeiro fábricas e armazéns — ambientes mais previsíveis que geram o data flywheel necessário antes de entrar em casa. O que mudou em 2026: o <strong>Helix 2.5</strong> da Figure (set/2026) arrumou sala, dobrou toalha e fez cama zero-shot em 30 casas nunca vistas, pré-treinado em vídeo humano; o MEM da Physical Intelligence (mar/2026) fez tarefas de cozinha de mais de 10 min. Mas produto doméstico ainda nêo chegou: o 1X NEO segue em pré-venda (US$ 20 mil) sem entrega a cliente confirmada até jul/2026, e a Figure nêo vende ao consumidor.</p>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Open-world</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Ambiente ilimitado.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Doméstico</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Maior TAM, mais difícil.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Generalizaçêo</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Teste máximo de VLA.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Cauda longa</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Infinitas configurações.</p></div>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🚧 Barreiras de adoçêo</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A tecnologia raramente é o único gargalo. <strong class="text-purple-400">Segurança, custo total (TCO), confiabilidade (MTBF) e integraçêo</strong> com sistemas legados decidem se um piloto vira deploy. Um robô que funciona em 90% dos casos mas exige um operador de plantêo pode ter TCO pior que a alternativa humana.</p>
-<div class="dark:bg-blue-900/20 light-bg-white rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">📊 As 4 barreiras que matam pilotos</h3>
-<ul class="space-y-2 dark:text-gray-300 light-text-gray-700">
-<li><strong>Segurança</strong> — certificaçêo para operar perto de humanos (ISO 10218-1/-2:2025, que absorveu a ISO/TS 15066 segundo fontes secundárias; para humanoides, a ISO 25785-1 ainda é rascunho em out/2026 — ver M3.6).</li>
-<li><strong>TCO</strong> — hardware + integraçêo + manutençêo + operador, nêo só o preço de etiqueta.</li>
-<li><strong>Confiabilidade</strong> — MTBF alto; downtime em linha de produçêo custa caro.</li>
-<li><strong>Integraçêo</strong> — encaixar no MES/WMS e processos legados existentes.</li>
-</ul>
-</div>
-<div class="dark:bg-primary/10 light-bg-gray-50 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3">⚡ Dica estratégica</h3>
-<p class="dark:text-gray-300 light-text-gray-700">Para avaliar uma aplicaçêo, pergunte na ordem: o ambiente é estruturado? a falha é tolerável? o ROI fecha com TCO real? Se as três respostas forem "sim", você achou um caso maduro. Logística marca os três; doméstico falha em todos hoje.</p>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">TCO</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Custo total de posse.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">MTBF</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Confiabilidade operacional.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Safety</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Certificaçêo perto de humanos.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Integraçêo</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Encaixe em sistemas legados.</p></div>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br dark:from-purple-900/40 dark:to-dark-800 light-bg-white rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900 mb-6">✅ Resumo do módulo</h2>
-<div class="space-y-3 mb-8">
-<div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Logística lidera</strong><span class="dark:text-gray-400 light-text-gray-600"> — bin picking é o killer app: estruturado, alto volume, ROI claro.</span></div></div>
-<div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Manufatura madura</strong><span class="dark:text-gray-400 light-text-gray-600"> — VLA reduz custo de re-tasking sobre automaçêo rígida.</span></div></div>
-<div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Saúde e agro no meio</strong><span class="dark:text-gray-400 light-text-gray-600"> — alto valor travado por regulaçêo e ambiente nêo estruturado.</span></div></div>
-<div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Doméstico por último</strong><span class="dark:text-gray-400 light-text-gray-600"> — maior TAM, mas open-world e cauda longa o adiam.</span></div></div>
-<div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Barreiras ≠ tecnologia</strong><span class="dark:text-gray-400 light-text-gray-600"> — TCO, MTBF, segurança e integraçêo decidem o deploy.</span></div></div>
-</div>
-<div class="dark:bg-dark-900/50 light-bg-gray-50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-1">Próximo módulo</h3><p class="dark:text-gray-300 light-text-gray-700">3.5 — Mercado e Oportunidades: rodadas e IPOs de 2026. Quem captura o valor dessas aplicações.</p></div>
-<p class="text-xs dark:text-gray-400 light-text-gray-600 mb-6">Atualizado em out/2026.</p>
-<div class="flex flex-col sm:flex-row gap-4 justify-start">
-<a class="text-center px-6 py-3 dark:bg-dark-700 light-bg-gray-100 dark:text-gray-300 light-text-gray-700 rounded-lg font-semibold hover:opacity-90 transition" href="index.html">← Voltar à trilha</a>
-<a class="text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition" href="modulo-3-5.html">Próximo módulo →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-dark-600 light-border-gray-200">
-<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-<div class="flex items-center gap-2">
-<a class="font-bold dark:text-white light-text-gray-900 hover:text-emerald-400 transition-colors" href="../../">🦾 VLA Mastery</a>
-<span class="dark:text-gray-600 light-text-gray-400">|</span>
-<a class="text-sm text-sky-400 hover:text-sky-300 transition-colors" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<p class="text-sm dark:text-gray-500 light-text-gray-500">2026 ARCKHÉ. Todos os direitos reservados.</p>
-</div>
-</footer>
-<script>
-    (function () {
+    }; </script> <style>body{font-family:Inter,system-ui,sans-serif}html{scroll-behavior:smooth}.nav-blur{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.dark body{background-color:#111827;color:#e5e7eb}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc;color:#111827}html:not(.dark) .light-bg-white{background-color:#fff}html:not(.dark) .light-bg-gray-50{background-color:#f9fafb}html:not(.dark) .light-bg-gray-100{background-color:#f3f4f6}html:not(.dark) .light-text-gray-900{color:#111827}html:not(.dark) .light-text-gray-700{color:#374151}html:not(.dark) .light-text-gray-600{color:#4b5563}html:not(.dark) .light-text-gray-500{color:#6b7280}html:not(.dark) .light-border-gray-200{border-color:#e5e7eb}html:not(.dark) .light-border-gray-300{border-color:#d1d5db}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (prefers-reduced-motion:reduce){svg[role=img] *{animation:none!important}html{scroll-behavior:auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/curso/trilha3/modulo-3-4.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/en/curso/trilha3/modulo-3-4.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/es/curso/trilha3/modulo-3-4.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha3/modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="nav-blur fixed top-0 left-0 right-0 z-50 border-b border-dark-600 light-border-gray-200 dark:bg-dark-900/80 bg-white/80"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex items-center justify-between h-16"> <div class="flex items-center gap-3"> <a class="flex items-center gap-2" href="../../"> <span class="text-xl">🦾</span> <span class="text-lg font-bold dark:text-white light-text-gray-900 hidden sm:inline">VLA Mastery</span> </a> <span class="dark:text-gray-600 light-text-gray-400">|</span> <a class="text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold dark:text-gray-300 light-text-gray-600 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/">Trilha 1</a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold dark:text-gray-300 light-text-gray-600 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/">Trilha 2</a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10 transition-colors" href="../trilha3/">Trilha 3</a> <button aria-label="Alternar tema" class="ml-2 p-2 rounded-lg dark:text-gray-400 light-text-gray-500 hover:bg-gray-200 dark:hover:bg-dark-700 transition-colors" id="theme-toggle"> <svg class="w-5 h-5 hidden dark:block" fill="none" id="icon-sun" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg> <svg class="w-5 h-5 block dark:hidden" fill="none" id="icon-moon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg> </button> </div> <div class="flex items-center gap-2 md:hidden"> <button aria-label="Alternar tema" class="p-2 rounded-lg dark:text-gray-400 light-text-gray-500" id="theme-toggle-mobile"> <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg> <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg> </button> <button class="p-2 rounded-lg dark:text-gray-400 light-text-gray-500" id="mobile-menu-btn"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button> </div> </div> <div class="hidden md:hidden pb-4 border-t border-dark-600 light-border-gray-200 mt-2 pt-4" id="mobile-menu"> <div class="flex flex-col gap-3"> <a class="text-sm font-medium dark:text-gray-300 light-text-gray-600" href="../">← Mapa do curso</a> <a class="text-sm font-medium text-emerald-400" href="../trilha1/">Trilha 1 — Fundamentos</a> <a class="text-sm font-medium text-blue-400" href="../trilha2/">Trilha 2 — Ferramentas</a> <a class="text-sm font-medium text-purple-400" href="../trilha3/">Trilha 3 — Avançado</a> <a class="text-sm font-medium text-sky-400" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> </div> </div> </nav> <header class="pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br dark:from-purple-900/30 dark:via-dark-900 dark:to-dark-900 border-b border-dark-600 light-border-gray-200"> <div class="max-w-6xl mx-auto"> <a class="text-sm dark:text-gray-500 light-text-gray-500 hover:text-purple-400 mb-4 inline-block" href="index.html">← Voltar à Trilha 3</a> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-bold rounded-full mb-4">MÓDULO 3.4</span> <h1 class="text-3xl sm:text-4xl font-extrabold dark:text-white light-text-gray-900 mb-4">🏭 Aplicações: Manufatura, Logística, Saúde, Agro</h1> <p class="text-lg dark:text-gray-400 light-text-gray-600 max-w-3xl">A pergunta que separa pesquisa de negócio: onde a robótica generalista já fecha o ROI, onde está prestes a fechar e onde ainda é promessa. Um mapa de maturidade por setor.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Tópicos</div></div> <div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-purple-400">~40</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Minutos</div></div> <div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-purple-400">Interm.</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Nível</div></div> <div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-purple-400">Estrat.</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Tipo</div></div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <h2 class="text-2xl sm:text-3xl font-bold dark:text-white light-text-gray-900 mb-10">Conteúdo detalhado</h2> <div class="rounded-2xl border border-purple-500/30 dark:bg-dark-900/40 light-bg-gray-50 p-5 mb-12"> <svg aria-label="Matriz de maturidade por setor: logística e manufatura mais maduras, agro e saúde no meio, doméstico ainda emergente" class="w-full h-auto" font-family="Inter,sans-serif" role="img" viewbox="0 0 880 320"> <defs> <lineargradient id="m34-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#697B93"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> </defs> <rect fill="#0b0f1a" height="320" opacity="0.35" rx="18" width="880" x="0" y="0"></rect> <line stroke="#64748b" stroke-width="1.5" x1="120" x2="120" y1="40" y2="280"></line> <line stroke="#64748b" stroke-width="1.5" x1="120" x2="820" y1="280" y2="280"></line> <text fill="#94a3b8" font-size="12" text-anchor="middle" x="120" y="28">valor potencial ↑</text> <text fill="#94a3b8" font-size="12" text-anchor="middle" x="470" y="306">maturidade de deploy →</text> <g font-size="12" font-weight="700"> <circle cx="700" cy="120" fill="#697B93" opacity="0.35" r="40" stroke="#697B93" stroke-width="2"></circle><text fill="#e0f2fe" text-anchor="middle" x="700" y="124">Logística</text> <circle cx="600" cy="180" fill="#697B93" opacity="0.28" r="34" stroke="#697B93" stroke-width="2"></circle><text fill="#e0f2fe" text-anchor="middle" x="600" y="184">Manufatura</text> <circle cx="400" cy="160" fill="#a855f7" opacity="0.28" r="30" stroke="#a855f7" stroke-width="2"></circle><text fill="#f3e8ff" text-anchor="middle" x="400" y="164">Agro</text> <circle cx="350" cy="100" fill="#a855f7" opacity="0.3" r="32" stroke="#a855f7" stroke-width="2"></circle><text fill="#f3e8ff" text-anchor="middle" x="350" y="104">Saúde</text> <circle cx="220" cy="80" fill="#a855f7" opacity="0.22" r="44" stroke="#a855f7" stroke-dasharray="5 4" stroke-width="2"></circle><text fill="#f3e8ff" text-anchor="middle" x="220" y="84">Doméstico</text> </g> <text fill="#7dd3fc" font-size="10" text-anchor="middle" x="700" y="252">ROI já fecha</text> <text fill="#c4b5fd" font-size="10" text-anchor="middle" x="220" y="150">maior TAM, último a fechar</text> </svg> </div> <section class="mb-16" id="topico-1"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🔧 Manufatura: montagem, inspeção, cobots</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A manufatura é o setor mais maduro em automação, mas tradicionalmente <strong class="text-purple-400">rígida</strong>: braços fixos reprogramados por engenheiros a cada mudança de produto. O VLA muda a equação ao reduzir o custo de re-tasking — uma política generalista se adapta a um novo SKU com poucas demos em vez de semanas de integração. <strong>Cobots</strong> colaborativos ampliam o uso para perto de humanos. Casos de humanoide em fábrica com fonte (todos segundo a imprensa): o Figure 02 trabalhou 11 meses na BMW Spartanburg (30 mil+ X3, 1.250 h, resultados de nov/2025) e o Figure 03 chegou lá em ~jun/2026; o Apptronik Apollo faz pilotos de movimentação de material na Mercedes-Benz; o Atlas entra no RMAC da Hyundai em 2026 e na Metaplant da Geórgia só em 2028. Ressalva honesta: a maioria ainda é <strong>piloto</strong> ou tarefa estreita (sequenciamento de peças, caixas) — solda e estampagem seguem com braço industrial fixo.</p> <div class="dark:bg-blue-900/20 light-bg-white rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📊 ROI e ciclos de retorno</h3> <ul class="space-y-2 dark:text-gray-300 light-text-gray-700"> <li><strong>Payback</strong> — calcule com o seu TCO real (tópico 6); números "típicos" de payback circulam sem fonte verificável.</li> <li><strong>Re-tasking</strong> de semanas → dias é o ganho-chave do VLA sobre automação clássica.</li> <li><strong>Inspeção visual</strong> aprendida pega defeitos sem programar regras por defeito.</li> </ul> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Cobot</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Robô colaborativo.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Payback</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Ciclo de retorno.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Flexibilidade</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Re-tasking barato.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Inspeção</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Detecção aprendida.</p></div> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">📦 Logística: bin picking, packing (Covariant, Symbotic)</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A logística é o <strong class="text-purple-400">killer app</strong> atual da manipulação com IA. <strong>Bin picking</strong> — separar itens variados de caixas — combina alto volume, ambiente semiestruturado e ROI claro. <strong>Covariant</strong> construiu um foundation model (RFM-1) para picking; <strong>Symbotic</strong> e <strong>Amazon</strong> operam frotas em armazéns. É o setor onde a manipulação com IA chegou mais perto da escala comercial. Em humanoides, segundo a imprensa (2025–2026): o <strong>Agility Digit</strong> moveu 100 mil+ caixas na GXO (Flowery Branch), opera na Schaeffler e na Toyota Canadá e, desde o acordo de dez/2025, no <strong>Mercado Libre</strong> em San Antonio (EUA), com plano de levar à América Latina; a Amazon testa o Digit no recolhimento de caixas vazias.</p> <div class="grid md:grid-cols-2 gap-6 mb-6"> <div class="dark:bg-emerald-900/20 light-bg-white rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Por que funciona aqui</h4> <ul class="space-y-3 dark:text-gray-300 light-text-gray-700 text-sm"> <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Ambiente <strong>semiestruturado</strong>: caixas, esteiras, iluminação controlada.</span></li> <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Volume enorme amortiza o investimento rapidamente.</span></li> <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Falha tolerável: um item solto não é catástrofe.</span></li> </ul> </div> <div class="dark:bg-red-900/20 light-bg-white rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Onde ainda pena</h4> <ul class="space-y-3 dark:text-gray-300 light-text-gray-700 text-sm"> <li class="flex gap-2"><span class="text-red-400">✗</span><span>Itens deformáveis (sacos, tecidos) e oclusão densa.</span></li> <li class="flex gap-2"><span class="text-red-400">✗</span><span>Cauda longa de objetos raros e SKUs novos.</span></li> <li class="flex gap-2"><span class="text-red-400">✗</span><span>Throughput de pico ainda compete com humanos rápidos.</span></li> </ul> </div> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Bin picking</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Separar itens variados.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Covariant RFM</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Foundation p/ picking.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Symbotic</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Automação de armazém.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Fulfillment</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Killer app comercial.</p></div> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🩺 Saúde/assistência: manipulação delicada</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A saúde oferece margens altas e impacto humano direto — cirurgia assistida, manipulação de tecidos, cuidado e assistência. Mas a exigência de <strong class="text-purple-400">segurança e confiabilidade</strong> é extrema, e a barreira regulatória, enorme. É um setor de <em>force control</em> fino, onde um erro não é tolerável e a certificação domina o cronograma de adoção.</p> <div class="dark:bg-primary/10 light-bg-gray-50 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3">⚡ A tensão central</h3> <p class="dark:text-gray-300 light-text-gray-700">VLAs são poderosos mas probabilísticos; a saúde exige garantias determinísticas. O caminho prático é <strong>autonomia supervisionada</strong> — o robô assiste, o humano mantém autoridade — antes de qualquer autonomia plena. Aprofundamos certificação no Módulo 3.6.</p> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Cirurgia assistida</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Humano no comando.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Force control</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Manipulação delicada.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Regulação</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Barreira dominante.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Assistência</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Cuidado e mobilidade.</p></div> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🌾 Agro: colheita seletiva, fenotipagem</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">O agro vive uma escassez crônica de mão de obra que cria demanda real. <strong class="text-purple-400">Colheita seletiva</strong> (frutas delicadas no ponto certo) e <strong>fenotipagem</strong> (medir plantas para melhoramento) são casos onde o robô agrega valor — mas o ambiente é <em>totalmente não estruturado</em>: luz variável, folhagem, oclusão e objetos deformáveis. É o teste de generalização ao ar livre.</p> <div class="space-y-4 mb-6"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">1</div> <div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"><h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Percepção robusta outdoor</h4><p class="dark:text-gray-400 light-text-gray-600 text-sm">Lidar com sol, sombra, vento e oclusão de folhas — o oposto do armazém controlado.</p></div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">2</div> <div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"><h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Manipulação delicada de deformáveis</h4><p class="dark:text-gray-400 light-text-gray-600 text-sm">Colher sem machucar o fruto exige controle de força fino e garras especializadas.</p></div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">3</div> <div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"><h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Variabilidade natural extrema</h4><p class="dark:text-gray-400 light-text-gray-600 text-sm">Cada planta é única; a generalização precisa cobrir uma cauda longa enorme.</p></div> </div> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Colheita seletiva</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Frutas no ponto.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Fenotipagem</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Medir plantas.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Outdoor</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Ambiente não estruturado.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Variabilidade</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Cauda longa natural.</p></div> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🏠 Serviços e doméstico: o mundo aberto</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">Cozinhar, limpar e arrumar casa é o <strong class="text-purple-400">maior mercado potencial</strong> — e o último a fechar tecnicamente. A casa é o ambiente <em>open-world</em> por excelência: cada lar é diferente, há objetos infinitos, e a tolerância a erro social (quebrar um objeto de valor afetivo) é baixíssima. É onde a generalização de fundo dos VLAs será mais testada.</p> <div class="bg-gradient-to-br dark:from-purple-900/30 dark:to-dark-800 light-bg-white rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-3">💡 Por que o doméstico vem por último</h3> <p class="dark:text-gray-300 light-text-gray-700">A dificuldade não é uma tarefa específica, é a <strong>cauda longa</strong>: cobrir a infinidade de configurações de lares e objetos. Por isso players de humanoides miram primeiro fábricas e armazéns — ambientes mais previsíveis que geram o data flywheel necessário antes de entrar em casa. O que mudou em 2026: o <strong>Helix 2.5</strong> da Figure (set/2026) arrumou sala, dobrou toalha e fez cama zero-shot em 30 casas nunca vistas, pré-treinado em vídeo humano; o MEM da Physical Intelligence (mar/2026) fez tarefas de cozinha de mais de 10 min. Mas produto doméstico ainda não chegou: o 1X NEO segue em pré-venda (US$ 20 mil) sem entrega a cliente confirmada até jul/2026, e a Figure não vende ao consumidor.</p> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Open-world</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Ambiente ilimitado.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Doméstico</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Maior TAM, mais difícil.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Generalização</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Teste máximo de VLA.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Cauda longa</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Infinitas configurações.</p></div> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🚧 Barreiras de adoção</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A tecnologia raramente é o único gargalo. <strong class="text-purple-400">Segurança, custo total (TCO), confiabilidade (MTBF) e integração</strong> com sistemas legados decidem se um piloto vira deploy. Um robô que funciona em 90% dos casos mas exige um operador de plantão pode ter TCO pior que a alternativa humana.</p> <div class="dark:bg-blue-900/20 light-bg-white rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📊 As 4 barreiras que matam pilotos</h3> <ul class="space-y-2 dark:text-gray-300 light-text-gray-700"> <li><strong>Segurança</strong> — certificação para operar perto de humanos (ISO 10218-1/-2:2025, que absorveu a ISO/TS 15066 segundo fontes secundárias; para humanoides, a ISO 25785-1 ainda é rascunho em out/2026 — ver M3.6).</li> <li><strong>TCO</strong> — hardware + integração + manutenção + operador, não só o preço de etiqueta.</li> <li><strong>Confiabilidade</strong> — MTBF alto; downtime em linha de produção custa caro.</li> <li><strong>Integração</strong> — encaixar no MES/WMS e processos legados existentes.</li> </ul> </div> <div class="dark:bg-primary/10 light-bg-gray-50 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3">⚡ Dica estratégica</h3> <p class="dark:text-gray-300 light-text-gray-700">Para avaliar uma aplicação, pergunte na ordem: o ambiente é estruturado? a falha é tolerável? o ROI fecha com TCO real? Se as três respostas forem "sim", você achou um caso maduro. Logística marca os três; doméstico falha em todos hoje.</p> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">TCO</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Custo total de posse.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">MTBF</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Confiabilidade operacional.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Safety</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Certificação perto de humanos.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-purple-400 mb-1">Integração</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Encaixe em sistemas legados.</p></div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br dark:from-purple-900/40 dark:to-dark-800 light-bg-white rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900 mb-6">✅ Resumo do módulo</h2> <div class="space-y-3 mb-8"> <div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Logística lidera</strong><span class="dark:text-gray-400 light-text-gray-600"> — bin picking é o killer app: estruturado, alto volume, ROI claro.</span></div></div> <div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Manufatura madura</strong><span class="dark:text-gray-400 light-text-gray-600"> — VLA reduz custo de re-tasking sobre automação rígida.</span></div></div> <div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Saúde e agro no meio</strong><span class="dark:text-gray-400 light-text-gray-600"> — alto valor travado por regulação e ambiente não estruturado.</span></div></div> <div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Doméstico por último</strong><span class="dark:text-gray-400 light-text-gray-600"> — maior TAM, mas open-world e cauda longa o adiam.</span></div></div> <div class="flex gap-3"><span class="text-purple-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Barreiras ≠ tecnologia</strong><span class="dark:text-gray-400 light-text-gray-600"> — TCO, MTBF, segurança e integração decidem o deploy.</span></div></div> </div> <div class="dark:bg-dark-900/50 light-bg-gray-50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-1">Próximo módulo</h3><p class="dark:text-gray-300 light-text-gray-700">3.5 — Mercado e Oportunidades: rodadas e IPOs de 2026. Quem captura o valor dessas aplicações.</p></div> <p class="text-xs dark:text-gray-400 light-text-gray-600 mb-6">Atualizado em out/2026.</p> <div class="flex flex-col sm:flex-row gap-4 justify-start"> <a class="text-center px-6 py-3 dark:bg-dark-700 light-bg-gray-100 dark:text-gray-300 light-text-gray-700 rounded-lg font-semibold hover:opacity-90 transition" href="index.html">← Voltar à trilha</a> <a class="text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition" href="modulo-3-5.html">Próximo módulo →</a> </div> </div> </section> </main> <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-dark-600 light-border-gray-200"> <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4"> <div class="flex items-center gap-2"> <a class="font-bold dark:text-white light-text-gray-900 hover:text-emerald-400 transition-colors" href="../../">🦾 VLA Mastery</a> <span class="dark:text-gray-600 light-text-gray-400">|</span> <a class="text-sm text-sky-400 hover:text-sky-300 transition-colors" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <p class="text-sm dark:text-gray-500 light-text-gray-500">2026 ARCKHÉ. Todos os direitos reservados.</p> </div> </footer> <script> (function () {
       const html = document.documentElement;
       const storageKey = 'vla-mastery-theme';
       function setTheme(m){ if(m==='light'){html.classList.remove('dark');}else{html.classList.add('dark');} try{localStorage.setItem(storageKey,m);}catch{} }
@@ -336,7 +58,45 @@
     }
     function openModal(id){ const m=document.getElementById(id); if(m){m.classList.remove('hidden');document.body.style.overflow='hidden';} }
     function closeModal(){ document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden')); document.body.style.overflow='auto'; }
-    document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); });
-  </script>
-</body>
-</html>
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

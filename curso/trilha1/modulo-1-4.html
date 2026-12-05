@@ -1,18 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 1.4 — Imitation e Behavior Cloning — VLA Mastery</title>
-<meta content="Behavior cloning, distribution shift, erro composto, DAgger, multimodalidade das ações e métricas de generalizaçêo." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 1.4 — Imitation e Behavior Cloning — VLA Mastery</title> <meta content="Behavior cloning, distribution shift, erro composto, DAgger, multimodalidade das ações e métricas de generalização." name="description"> <link href="https://fonts.googleapis.com" rel="preconnect"> <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: {
         fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
@@ -21,212 +38,12 @@
           dark: { 600:'#374151', 700:'#1f2937', 800:'#1a1f2e', 900:'#111827', 950:'#0b0f1a' },
         },
       }},
-    };
-  </script>
-<style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    html { scroll-behavior: smooth; }
-    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    .dark body { background-color: #111827; color: #e5e7eb; }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    html:not(.dark) body { background-color: #f8fafc; color: #111827; }
-    html:not(.dark) .light-bg-white { background-color: #ffffff; }
-    html:not(.dark) .light-bg-gray-50 { background-color: #f9fafb; }
-    html:not(.dark) .light-bg-gray-100 { background-color: #f3f4f6; }
-    html:not(.dark) .light-text-gray-900 { color: #111827; }
-    html:not(.dark) .light-text-gray-700 { color: #374151; }
-    html:not(.dark) .light-text-gray-600 { color: #4b5563; }
-    html:not(.dark) .light-text-gray-500 { color: #6b7280; }
-    html:not(.dark) .light-border-gray-200 { border-color: #e5e7eb; }
-    html:not(.dark) .light-border-gray-300 { border-color: #d1d5db; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-    @media (prefers-reduced-motion: reduce) {
-      svg[role="img"] * { animation: none !important; }
-      html { scroll-behavior: auto; }
-    }
-  </style>
-<link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/curso/trilha1/modulo-1-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/en/curso/trilha1/modulo-1-4.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/es/curso/trilha1/modulo-1-4.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha1/modulo-1-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="nav-blur fixed top-0 left-0 right-0 z-50 border-b border-dark-600 light-border-gray-200 dark:bg-dark-900/80 bg-white/80">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex items-center justify-between h-16">
-<div class="flex items-center gap-3">
-<a class="flex items-center gap-2" href="../../">
-<span class="text-xl">🦾</span>
-<span class="text-lg font-bold dark:text-white light-text-gray-900 hidden sm:inline">VLA Mastery</span>
-</a>
-<span class="dark:text-gray-600 light-text-gray-400">|</span>
-<a class="text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="hidden md:flex items-center gap-1">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 transition-colors" href="../trilha1/">Trilha 1</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold dark:text-gray-300 light-text-gray-600 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/">Trilha 2</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold dark:text-gray-300 light-text-gray-600 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/">Trilha 3</a>
-<button aria-label="Alternar tema" class="ml-2 p-2 rounded-lg dark:text-gray-400 light-text-gray-500 hover:bg-gray-200 dark:hover:bg-dark-700 transition-colors" id="theme-toggle">
-<svg class="w-5 h-5 hidden dark:block" fill="none" id="icon-sun" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
-<svg class="w-5 h-5 block dark:hidden" fill="none" id="icon-moon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
-</button>
-</div>
-<div class="flex items-center gap-2 md:hidden">
-<button aria-label="Alternar tema" class="p-2 rounded-lg dark:text-gray-400 light-text-gray-500" id="theme-toggle-mobile">
-<svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
-<svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
-</button>
-<button class="p-2 rounded-lg dark:text-gray-400 light-text-gray-500" id="mobile-menu-btn"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
-</div>
-</div>
-<div class="hidden md:hidden pb-4 border-t border-dark-600 light-border-gray-200 mt-2 pt-4" id="mobile-menu">
-<div class="flex flex-col gap-3">
-<a class="text-sm font-medium dark:text-gray-300 light-text-gray-600" href="../">← Mapa do curso</a>
-<a class="text-sm font-medium text-emerald-400" href="../trilha1/">Trilha 1 — Fundamentos</a>
-<a class="text-sm font-medium text-blue-400" href="../trilha2/">Trilha 2 — Ferramentas</a>
-<a class="text-sm font-medium text-purple-400" href="../trilha3/">Trilha 3 — Avançado</a>
-<a class="text-sm font-medium text-sky-400" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-</div>
-</div>
-</nav>
-<header class="pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br dark:from-emerald-900/30 dark:via-dark-900 dark:to-dark-900 border-b border-dark-600 light-border-gray-200">
-<div class="max-w-6xl mx-auto">
-<a class="text-sm dark:text-gray-500 light-text-gray-500 hover:text-emerald-400 mb-4 inline-block" href="index.html">← Trilha 1</a>
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-bold rounded-full mb-4">MÓDULO 1.4</span>
-<h1 class="text-3xl sm:text-4xl font-extrabold dark:text-white light-text-gray-900 mb-4">🎯 Aprendizado por Imitaçêo e Behavior Cloning</h1>
-<p class="text-lg dark:text-gray-400 light-text-gray-600 max-w-3xl">A receita mais usada para treinar VLAs também é a mais frágil. Behavior cloning copia o demonstrador por regressêo supervisionada — mas pequenos erros levam o robô para estados nunca vistos, e o erro se acumula. Aqui você entende por que isso acontece e como mitigar.</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Tópicos</div></div>
-<div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-emerald-400">~40</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Minutos</div></div>
-<div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-emerald-400">Interm.</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Nível</div></div>
-<div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-emerald-400">Teo+Prát</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Tipo</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<nav class="text-sm dark:text-gray-500 light-text-gray-500 mb-10"><a class="hover:text-emerald-400" href="../">Curso</a> / <a class="hover:text-emerald-400" href="index.html">Trilha 1</a> / <span class="text-emerald-400">Módulo 1.4</span></nav>
-<h2 class="text-xl font-bold dark:text-white light-text-gray-900 mb-8 pb-3 border-b border-dark-600 light-border-gray-200">Conteúdo detalhado</h2>
-<!-- TÓPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">1</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">📝 Behavior Cloning: a formulaçêo básica</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed"><strong class="text-emerald-400">Behavior Cloning (BC)</strong> reduz controle a aprendizado supervisionado: dado um dataset de pares (estado, açêo) demonstrados por um humano, treina-se uma política π(a|s) que maximiza a verossimilhança das ações observadas. É simples, estável e escala — por isso quase todo VLA (RT-1, OpenVLA, π0) é treinado por BC. A política nêo precisa de recompensa nem de interaçêo com o ambiente durante o treino, apenas das demonstrações.</p>
-<div class="dark:bg-dark-950 light-bg-gray-100 rounded-xl border border-dark-600 light-border-gray-200 p-5 mb-6 overflow-x-auto">
-<pre class="font-mono text-sm dark:text-gray-300 light-text-gray-700"><code># Behavior Cloning — objetivo
+    }; </script> <style>body{font-family:Inter,system-ui,sans-serif}html{scroll-behavior:smooth}.nav-blur{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.dark body{background-color:#111827;color:#e5e7eb}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc;color:#111827}html:not(.dark) .light-bg-white{background-color:#fff}html:not(.dark) .light-bg-gray-50{background-color:#f9fafb}html:not(.dark) .light-bg-gray-100{background-color:#f3f4f6}html:not(.dark) .light-text-gray-900{color:#111827}html:not(.dark) .light-text-gray-700{color:#374151}html:not(.dark) .light-text-gray-600{color:#4b5563}html:not(.dark) .light-text-gray-500{color:#6b7280}html:not(.dark) .light-border-gray-200{border-color:#e5e7eb}html:not(.dark) .light-border-gray-300{border-color:#d1d5db}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (prefers-reduced-motion:reduce){svg[role=img] *{animation:none!important}html{scroll-behavior:auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/curso/trilha1/modulo-1-4.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/en/curso/trilha1/modulo-1-4.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-vla-mastery/es/curso/trilha1/modulo-1-4.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha1/modulo-1-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="nav-blur fixed top-0 left-0 right-0 z-50 border-b border-dark-600 light-border-gray-200 dark:bg-dark-900/80 bg-white/80"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex items-center justify-between h-16"> <div class="flex items-center gap-3"> <a class="flex items-center gap-2" href="../../"> <span class="text-xl">🦾</span> <span class="text-lg font-bold dark:text-white light-text-gray-900 hidden sm:inline">VLA Mastery</span> </a> <span class="dark:text-gray-600 light-text-gray-400">|</span> <a class="text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 transition-colors" href="../trilha1/">Trilha 1</a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold dark:text-gray-300 light-text-gray-600 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/">Trilha 2</a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold dark:text-gray-300 light-text-gray-600 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/">Trilha 3</a> <button aria-label="Alternar tema" class="ml-2 p-2 rounded-lg dark:text-gray-400 light-text-gray-500 hover:bg-gray-200 dark:hover:bg-dark-700 transition-colors" id="theme-toggle"> <svg class="w-5 h-5 hidden dark:block" fill="none" id="icon-sun" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg> <svg class="w-5 h-5 block dark:hidden" fill="none" id="icon-moon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg> </button> </div> <div class="flex items-center gap-2 md:hidden"> <button aria-label="Alternar tema" class="p-2 rounded-lg dark:text-gray-400 light-text-gray-500" id="theme-toggle-mobile"> <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg> <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg> </button> <button class="p-2 rounded-lg dark:text-gray-400 light-text-gray-500" id="mobile-menu-btn"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button> </div> </div> <div class="hidden md:hidden pb-4 border-t border-dark-600 light-border-gray-200 mt-2 pt-4" id="mobile-menu"> <div class="flex flex-col gap-3"> <a class="text-sm font-medium dark:text-gray-300 light-text-gray-600" href="../">← Mapa do curso</a> <a class="text-sm font-medium text-emerald-400" href="../trilha1/">Trilha 1 — Fundamentos</a> <a class="text-sm font-medium text-blue-400" href="../trilha2/">Trilha 2 — Ferramentas</a> <a class="text-sm font-medium text-purple-400" href="../trilha3/">Trilha 3 — Avançado</a> <a class="text-sm font-medium text-sky-400" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> </div> </div> </nav> <header class="pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br dark:from-emerald-900/30 dark:via-dark-900 dark:to-dark-900 border-b border-dark-600 light-border-gray-200"> <div class="max-w-6xl mx-auto"> <a class="text-sm dark:text-gray-500 light-text-gray-500 hover:text-emerald-400 mb-4 inline-block" href="index.html">← Trilha 1</a> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-bold rounded-full mb-4">MÓDULO 1.4</span> <h1 class="text-3xl sm:text-4xl font-extrabold dark:text-white light-text-gray-900 mb-4">🎯 Aprendizado por Imitação e Behavior Cloning</h1> <p class="text-lg dark:text-gray-400 light-text-gray-600 max-w-3xl">A receita mais usada para treinar VLAs também é a mais frágil. Behavior cloning copia o demonstrador por regressão supervisionada — mas pequenos erros levam o robô para estados nunca vistos, e o erro se acumula. Aqui você entende por que isso acontece e como mitigar.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Tópicos</div></div> <div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-emerald-400">~40</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Minutos</div></div> <div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-emerald-400">Interm.</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Nível</div></div> <div class="dark:bg-dark-800 light-bg-white rounded-lg p-3 border border-dark-600 light-border-gray-200"><div class="text-xl font-bold text-emerald-400">Teo+Prát</div><div class="text-xs dark:text-gray-400 light-text-gray-500">Tipo</div></div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <nav class="text-sm dark:text-gray-500 light-text-gray-500 mb-10"><a class="hover:text-emerald-400" href="../">Curso</a> / <a class="hover:text-emerald-400" href="index.html">Trilha 1</a> / <span class="text-emerald-400">Módulo 1.4</span></nav> <h2 class="text-xl font-bold dark:text-white light-text-gray-900 mb-8 pb-3 border-b border-dark-600 light-border-gray-200">Conteúdo detalhado</h2> <section class="mb-16" id="topico-1"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">1</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">📝 Behavior Cloning: a formulação básica</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed"><strong class="text-emerald-400">Behavior Cloning (BC)</strong> reduz controle a aprendizado supervisionado: dado um dataset de pares (estado, ação) demonstrados por um humano, treina-se uma política π(a|s) que maximiza a verossimilhança das ações observadas. É simples, estável e escala — por isso quase todo VLA (RT-1, OpenVLA, π0) é treinado por BC. A política não precisa de recompensa nem de interação com o ambiente durante o treino, apenas das demonstrações.</p> <div class="dark:bg-dark-950 light-bg-gray-100 rounded-xl border border-dark-600 light-border-gray-200 p-5 mb-6 overflow-x-auto"> <pre class="font-mono text-sm dark:text-gray-300 light-text-gray-700"><code># Behavior Cloning — objetivo
 #   maximizar  Σ log π(a_t | s_t)   sobre demos do expert
 for (obs, action) in demo_loader:
-    pred = policy(obs)               # estado → açêo
+    pred = policy(obs)               # estado → ação
     loss = criterion(pred, action)   # ex: cross-entropy ou flow
-    loss.backward(); opt.step()</code></pre>
-</div>
-<div class="bg-gradient-to-br dark:from-emerald-900/30 dark:to-dark-800 light-bg-white rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">💡 Por que BC é o padrêo</h3>
-<p class="dark:text-gray-300 light-text-gray-700">Coletar demos é mais seguro e barato que deixar um robô explorar por reforço no mundo real (onde falhas quebram hardware). BC transforma um problema de controle num problema de aprendizado supervisionado bem-comportado.</p>
-<p class="dark:text-gray-300 light-text-gray-700 mt-3">Atualizaçêo 2026: BC virou o <strong class="text-emerald-400">pré-treino</strong>, nêo o fim. O π*0.6 com Recap (PI, nov/2025) refina a política com RL e correções sobre a própria experiência; o RL Token (PI, mar/2026) treina um ator-crítico pequeno online em poucas horas, ou minutos, de dados. A ordem que se firmou é: imitar → rodar → falhar → corrigir.</p>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Supervised policy</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Aprender açêo como rótulo.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">π(a|s)</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Distribuiçêo de açêo dado estado.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Max likelihood</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Objetivo de treino do BC.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Offline</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Sem interaçêo no treino.</p></div>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">2</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">📉 Distribution shift e erro composto</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">O calcanhar de Aquiles do BC: o modelo é treinado na distribuiçêo de estados do <strong class="text-emerald-400">expert</strong>, mas em execuçêo visita estados que ele próprio gerou. Um pequeno erro desvia o robô para um estado ligeiramente fora da distribuiçêo, onde a política é menos confiável, comete um erro maior, e assim por diante — o <strong class="text-emerald-400">erro composto (compounding error)</strong>. Teoricamente, o custo cresce com <strong class="text-emerald-400">O(εT²)</strong> no horizonte T, contra O(εT) ideal.</p>
-<div class="rounded-2xl border border-emerald-500/30 dark:bg-dark-900/40 light-bg-gray-50 p-5 mb-6">
-<svg aria-label="Gráfico de distribution shift: trajetória do expert estável versus trajetória do clone que se desvia e acumula erro ao longo do tempo" class="w-full h-auto" font-family="Inter,sans-serif" role="img" viewbox="0 0 760 300">
-<defs>
-<lineargradient id="m14-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#10b981"></stop><stop offset="1" stop-color="#ef4444"></stop></lineargradient>
-<filter id="m14-glow"><fegaussianblur stddeviation="1.6"></fegaussianblur></filter>
-</defs>
-<line stroke="#374151" stroke-width="1.5" x1="60" x2="720" y1="250" y2="250"></line>
-<line stroke="#374151" stroke-width="1.5" x1="60" x2="60" y1="40" y2="250"></line>
-<text fill="#64748b" font-size="12" text-anchor="middle" x="390" y="285">tempo (passos) →</text>
-<text fill="#64748b" font-size="12" text-anchor="middle" transform="rotate(-90 30 150)" x="30" y="150">desvio</text>
-<!-- expert -->
-<path d="M60 150 L720 150" stroke="#10b981" stroke-dasharray="6 4" stroke-width="3"></path>
-<text fill="#10b981" font-size="12" font-weight="700" x="610" y="140">expert (treino)</text>
-<!-- clone diverging -->
-<path d="M60 150 Q 280 158, 420 185 T 720 60" fill="none" filter="url(#m14-glow)" stroke="url(#m14-g)" stroke-width="3.5"></path>
-<path d="M60 150 Q 280 158, 420 185 T 720 60" fill="none" stroke="url(#m14-g)" stroke-width="3"></path>
-<text fill="#ef4444" font-size="12" font-weight="700" x="560" y="95">clone (execuçêo)</text>
-<!-- error gaps -->
-<line stroke="#94a3b8" stroke-width="1.5" x1="300" x2="300" y1="150" y2="166"></line>
-<line stroke="#94a3b8" stroke-width="1.5" x1="500" x2="500" y1="150" y2="175"></line>
-<line stroke="#ef4444" stroke-dasharray="3 3" stroke-width="1.5" x1="680" x2="680" y1="150" y2="78"></line>
-<text fill="#ef4444" font-size="11" x="690" y="115">erro O(εT²)</text>
-<circle cx="60" cy="150" fill="#10b981" r="4"></circle>
-</svg>
-<p class="text-xs dark:text-gray-500 light-text-gray-500 mt-3 text-center">Pequenos desvios saem da distribuiçêo de treino e se amplificam — a falha estrutural do behavior cloning ingênuo.</p>
-</div>
-<div class="dark:bg-blue-900/20 light-bg-white rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">📊 A matemática do drift</h3>
-<ul class="space-y-2 dark:text-gray-300 light-text-gray-700">
-<li><strong>O(εT²)</strong> — custo de erro do BC ingênuo (Ross &amp; Bagnell).</li>
-<li><strong>O(εT)</strong> — custo ideal de uma política com correçêo on-policy.</li>
-<li><strong>ε</strong> — taxa de erro por passo; horizontes longos punem o BC.</li>
-</ul>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Covariate shift</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Estados de teste ≠ de treino.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Compounding error</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Erros que se acumulam.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">O(εT²)</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Custo quadrático no horizonte.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Recovery behavior</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Saber voltar à trajetória.</p></div>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">3</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🔄 DAgger e teleoperaçêo</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed"><strong class="text-emerald-400">DAgger</strong> (Dataset Aggregation) ataca o distribution shift coletando rótulos <strong class="text-emerald-400">nos estados que a política realmente visita</strong>: roda-se o clone, e o expert anota a açêo correta nesses estados, agregando ao dataset e retreinando. Isso ensina <strong class="text-emerald-400">comportamentos de recuperaçêo</strong>. As demos em si vêm de <strong class="text-emerald-400">teleoperaçêo</strong> — leader-follower, VR ou luvas — cuja qualidade e cobertura definem o teto da política.</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">1</div>
-<div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200">
-<h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Rodar a política atual</h4>
-<p class="dark:text-gray-400 light-text-gray-600 text-sm">O clone executa e visita estados próprios, fora da distribuiçêo do expert.</p>
-</div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">2</div>
-<div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200">
-<h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Expert rotula esses estados</h4>
-<p class="dark:text-gray-400 light-text-gray-600 text-sm">O humano indica a açêo correta onde o clone erraria.</p>
-</div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">3</div>
-<div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200">
-<h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Agregar e retreinar</h4>
-<p class="dark:text-gray-400 light-text-gray-600 text-sm">O dataset cresce com casos de recuperaçêo; repete-se o ciclo.</p>
-</div>
-</div>
-</div>
-<div class="dark:bg-primary/10 light-bg-gray-50 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3">⚡ Dica prática</h3>
-<p class="dark:text-gray-300 light-text-gray-700">DAgger puro é caro (precisa do expert no loop). Na prática, muitos times injetam <strong class="text-primary">perturbações nas demos</strong> (ruído na pose) e gravam recuperações intencionais — DAgger "barato" que melhora robustez sem rotulagem online. Desde a v0.6.0 (jul/2026) o LeRobot tem o <code>lerobot-rollout</code> com estratégia DAgger: a política roda no robô e o humano assume pelo braço líder quando ela erra, gravando as correções num dataset.</p>
-<div class="dark:bg-dark-950 light-bg-gray-100 rounded-xl border border-dark-600 light-border-gray-200 p-5 mt-4 overflow-x-auto">
-<pre class="font-mono text-sm dark:text-gray-300 light-text-gray-700"><code># LeRobot 0.6.1 — da doc oficial; nêo rodado aqui (precisa do braço SO-101)
+    loss.backward(); opt.step()</code></pre> </div> <div class="bg-gradient-to-br dark:from-emerald-900/30 dark:to-dark-800 light-bg-white rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-3">💡 Por que BC é o padrão</h3> <p class="dark:text-gray-300 light-text-gray-700">Coletar demos é mais seguro e barato que deixar um robô explorar por reforço no mundo real (onde falhas quebram hardware). BC transforma um problema de controle num problema de aprendizado supervisionado bem-comportado.</p> <p class="dark:text-gray-300 light-text-gray-700 mt-3">Atualização 2026: BC virou o <strong class="text-emerald-400">pré-treino</strong>, não o fim. O π*0.6 com Recap (PI, nov/2025) refina a política com RL e correções sobre a própria experiência; o RL Token (PI, mar/2026) treina um ator-crítico pequeno online em poucas horas, ou minutos, de dados. A ordem que se firmou é: imitar → rodar → falhar → corrigir.</p> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Supervised policy</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Aprender ação como rótulo.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">π(a|s)</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Distribuição de ação dado estado.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Max likelihood</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Objetivo de treino do BC.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Offline</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Sem interação no treino.</p></div> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">2</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">📉 Distribution shift e erro composto</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">O calcanhar de Aquiles do BC: o modelo é treinado na distribuição de estados do <strong class="text-emerald-400">expert</strong>, mas em execução visita estados que ele próprio gerou. Um pequeno erro desvia o robô para um estado ligeiramente fora da distribuição, onde a política é menos confiável, comete um erro maior, e assim por diante — o <strong class="text-emerald-400">erro composto (compounding error)</strong>. Teoricamente, o custo cresce com <strong class="text-emerald-400">O(εT²)</strong> no horizonte T, contra O(εT) ideal.</p> <div class="rounded-2xl border border-emerald-500/30 dark:bg-dark-900/40 light-bg-gray-50 p-5 mb-6"> <svg aria-label="Gráfico de distribution shift: trajetória do expert estável versus trajetória do clone que se desvia e acumula erro ao longo do tempo" class="w-full h-auto" font-family="Inter,sans-serif" role="img" viewbox="0 0 760 300"> <defs> <lineargradient id="m14-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#10b981"></stop><stop offset="1" stop-color="#ef4444"></stop></lineargradient> <filter id="m14-glow"><fegaussianblur stddeviation="1.6"></fegaussianblur></filter> </defs> <line stroke="#374151" stroke-width="1.5" x1="60" x2="720" y1="250" y2="250"></line> <line stroke="#374151" stroke-width="1.5" x1="60" x2="60" y1="40" y2="250"></line> <text fill="#64748b" font-size="12" text-anchor="middle" x="390" y="285">tempo (passos) →</text> <text fill="#64748b" font-size="12" text-anchor="middle" transform="rotate(-90 30 150)" x="30" y="150">desvio</text> <path d="M60 150 L720 150" stroke="#10b981" stroke-dasharray="6 4" stroke-width="3"></path> <text fill="#10b981" font-size="12" font-weight="700" x="610" y="140">expert (treino)</text> <path d="M60 150 Q 280 158, 420 185 T 720 60" fill="none" filter="url(#m14-glow)" stroke="url(#m14-g)" stroke-width="3.5"></path> <path d="M60 150 Q 280 158, 420 185 T 720 60" fill="none" stroke="url(#m14-g)" stroke-width="3"></path> <text fill="#ef4444" font-size="12" font-weight="700" x="560" y="95">clone (execução)</text> <line stroke="#94a3b8" stroke-width="1.5" x1="300" x2="300" y1="150" y2="166"></line> <line stroke="#94a3b8" stroke-width="1.5" x1="500" x2="500" y1="150" y2="175"></line> <line stroke="#ef4444" stroke-dasharray="3 3" stroke-width="1.5" x1="680" x2="680" y1="150" y2="78"></line> <text fill="#ef4444" font-size="11" x="690" y="115">erro O(εT²)</text> <circle cx="60" cy="150" fill="#10b981" r="4"></circle> </svg> <p class="text-xs dark:text-gray-500 light-text-gray-500 mt-3 text-center">Pequenos desvios saem da distribuição de treino e se amplificam — a falha estrutural do behavior cloning ingênuo.</p> </div> <div class="dark:bg-blue-900/20 light-bg-white rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📊 A matemática do drift</h3> <ul class="space-y-2 dark:text-gray-300 light-text-gray-700"> <li><strong>O(εT²)</strong> — custo de erro do BC ingênuo (Ross &amp; Bagnell).</li> <li><strong>O(εT)</strong> — custo ideal de uma política com correção on-policy.</li> <li><strong>ε</strong> — taxa de erro por passo; horizontes longos punem o BC.</li> </ul> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Covariate shift</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Estados de teste ≠ de treino.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Compounding error</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Erros que se acumulam.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">O(εT²)</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Custo quadrático no horizonte.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Recovery behavior</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Saber voltar à trajetória.</p></div> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">3</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🔄 DAgger e teleoperação</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed"><strong class="text-emerald-400">DAgger</strong> (Dataset Aggregation) ataca o distribution shift coletando rótulos <strong class="text-emerald-400">nos estados que a política realmente visita</strong>: roda-se o clone, e o expert anota a ação correta nesses estados, agregando ao dataset e retreinando. Isso ensina <strong class="text-emerald-400">comportamentos de recuperação</strong>. As demos em si vêm de <strong class="text-emerald-400">teleoperação</strong> — leader-follower, VR ou luvas — cuja qualidade e cobertura definem o teto da política.</p> <div class="space-y-6 mb-6"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">1</div> <div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"> <h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Rodar a política atual</h4> <p class="dark:text-gray-400 light-text-gray-600 text-sm">O clone executa e visita estados próprios, fora da distribuição do expert.</p> </div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">2</div> <div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"> <h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Expert rotula esses estados</h4> <p class="dark:text-gray-400 light-text-gray-600 text-sm">O humano indica a ação correta onde o clone erraria.</p> </div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">3</div> <div class="flex-1 dark:bg-dark-800 light-bg-white rounded-xl p-5 border border-dark-600 light-border-gray-200"> <h4 class="font-semibold dark:text-white light-text-gray-900 mb-1">Agregar e retreinar</h4> <p class="dark:text-gray-400 light-text-gray-600 text-sm">O dataset cresce com casos de recuperação; repete-se o ciclo.</p> </div> </div> </div> <div class="dark:bg-primary/10 light-bg-gray-50 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3">⚡ Dica prática</h3> <p class="dark:text-gray-300 light-text-gray-700">DAgger puro é caro (precisa do expert no loop). Na prática, muitos times injetam <strong class="text-primary">perturbações nas demos</strong> (ruído na pose) e gravam recuperações intencionais — DAgger "barato" que melhora robustez sem rotulagem online. Desde a v0.6.0 (jul/2026) o LeRobot tem o <code>lerobot-rollout</code> com estratégia DAgger: a política roda no robô e o humano assume pelo braço líder quando ela erra, gravando as correções num dataset.</p> <div class="dark:bg-dark-950 light-bg-gray-100 rounded-xl border border-dark-600 light-border-gray-200 p-5 mt-4 overflow-x-auto"> <pre class="font-mono text-sm dark:text-gray-300 light-text-gray-700"><code># LeRobot 0.6.1 — da doc oficial; não rodado aqui (precisa do braço SO-101)
 lerobot-rollout \
   --strategy.type=dagger \
   --policy.path=&lt;seu usuário&gt;/minha_politica \
@@ -235,131 +52,12 @@ lerobot-rollout \
   --teleop.type=so101_leader \
   --teleop.port=/dev/ttyACM1 \
   --dataset.repo_id=&lt;seu usuário&gt;/correcoes_dagger \
-  --dataset.single_task="Pegue o bloco"</code></pre>
-</div>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">DAgger</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Agregar rótulos on-policy.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">On-policy correction</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Corrigir nos estados visitados.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Leader-follower</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Teleop por braço mestre.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Cobertura</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Variedade de estados nas demos.</p></div>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">4</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🌀 Multimodalidade das ações: por que MSE falha</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">Para um mesmo estado, frequentemente há <strong class="text-emerald-400">várias ações igualmente boas</strong> — contornar um obstáculo pela esquerda ou pela direita. Demonstradores diferentes escolhem caminhos diferentes. Se a política é treinada com <strong class="text-emerald-400">MSE</strong>, ela aprende a <strong class="text-emerald-400">média</strong> dessas ações, que pode cair exatamente no obstáculo (mode averaging). Por isso VLAs modernos usam cabeças <strong class="text-emerald-400">expressivas</strong> — difusêo, flow matching ou tokens discretos — capazes de representar distribuições multimodais.</p>
-<div class="grid md:grid-cols-2 gap-6 mb-6">
-<div class="dark:bg-emerald-900/20 light-bg-white rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Políticas expressivas</h4>
-<ul class="space-y-3 dark:text-gray-300 light-text-gray-700">
-<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Difusêo/flow capturam múltiplos modos.</span></li>
-<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Tokens discretos modelam distribuiçêo categórica.</span></li>
-<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Escolhem um modo coerente, nêo a média.</span></li>
-</ul>
-</div>
-<div class="dark:bg-red-900/20 light-bg-white rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ MSE / regressêo unimodal</h4>
-<ul class="space-y-3 dark:text-gray-300 light-text-gray-700">
-<li class="flex gap-2"><span class="text-red-400">✗</span><span>Colapsa modos válidos na média.</span></li>
-<li class="flex gap-2"><span class="text-red-400">✗</span><span>Média pode ser uma açêo inválida.</span></li>
-<li class="flex gap-2"><span class="text-red-400">✗</span><span>Trajetórias hesitantes/tremidas.</span></li>
-</ul>
-</div>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Multimodal actions</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Vários caminhos válidos.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Mode averaging</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Média que vira açêo inválida.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Expressive policy</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Difusêo/flow/tokens.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Ponte p/ M1.5</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Motiva diffusion policy.</p></div>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">5</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🧹 Qualidade de dados: cobertura e diversidade</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">Em imitation learning, <strong class="text-emerald-400">dados &gt; arquitetura</strong>. O que importa nêo é volume bruto, mas <strong class="text-emerald-400">cobertura</strong> (estados raros e de recuperaçêo representados), <strong class="text-emerald-400">diversidade</strong> (objetos, posições, iluminaçêo, distratores) e consistência. Demos sub-ótimas ou contraditórias confundem a política; demos limpas e variadas generalizam. Um corpus pequeno mas diverso muitas vezes bate um grande mas redundante. Em 2026 a cobertura passou a vir também de <strong class="text-emerald-400">vídeo humano egocêntrico</strong>: segundo a Figure (set/2026), o pré-treino no dataset Index levou o sucesso zero-shot do Helix 2.5 de 9% para 56%; o EgoVerse (abr/2026) é um dataset aberto desse tipo, e a NVIDIA diz que o GR00T N1.7 usou 20.000+ horas de vídeo egocêntrico humano.</p>
-<div class="dark:bg-blue-900/20 light-bg-white rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">📊 Eixos de qualidade</h3>
-<ul class="space-y-2 dark:text-gray-300 light-text-gray-700">
-<li><strong>Cobertura</strong> — estados de borda e recuperaçêo presentes.</li>
-<li><strong>Diversidade</strong> — objetos, fundos, posições e luz variados.</li>
-<li><strong>Consistência</strong> — estratégia coerente entre demos.</li>
-</ul>
-</div>
-<div class="dark:bg-primary/10 light-bg-gray-50 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3">⚡ Dica prática</h3>
-<p class="dark:text-gray-300 light-text-gray-700">Antes de coletar mais demos, audite as que tem: remova trajetórias com falhas silenciosas, balanceie objetos e adicione <strong class="text-primary">distratores</strong>. Cobertura intencional rende mais que mil repetições da mesma cena.</p>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Coverage</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Estados representados.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Diversity</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Variaçêo de cenas e objetos.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Demo quality</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Ótimas &gt; sub-ótimas.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Distratores</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Objetos extras para robustez.</p></div>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center gap-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">6</span>
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900">📏 Métricas: success rate e generalizaçêo</h2>
-</div>
-<p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A métrica soberana é o <strong class="text-emerald-400">success rate</strong> — fraçêo de tentativas que completam a tarefa. Mas um número alto em cenas de treino engana. O teste honesto mede <strong class="text-emerald-400">generalizaçêo em três eixos</strong>: objetos novos, posições/cenas novas e instruções reformuladas. Avalie sempre com <strong class="text-emerald-400">N tentativas suficientes</strong> e protocolos OOD (out-of-distribution), reportando intervalo de confiança. Em simulaçêo, o <code>lerobot-eval</code> do LeRobot 0.6 roda LIBERO, Meta-World, RoboTwin 2.0, RoboCasa365 e outros; mas o LIBERO está saturado em 2026 (OpenVLA-OFT 97,1%, X-VLA 98,1%, MolmoAct 2 97,2%), entêo ele nêo separa mais os modelos de ponta.</p>
-<div class="dark:bg-dark-950 light-bg-gray-100 rounded-xl border border-dark-600 light-border-gray-200 p-5 mb-6 overflow-x-auto">
-<pre class="font-mono text-sm dark:text-gray-300 light-text-gray-700"><code># Protocolo de avaliaçêo honesto
+  --dataset.single_task="Pegue o bloco"</code></pre> </div> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">DAgger</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Agregar rótulos on-policy.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">On-policy correction</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Corrigir nos estados visitados.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Leader-follower</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Teleop por braço mestre.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Cobertura</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Variedade de estados nas demos.</p></div> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">4</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🌀 Multimodalidade das ações: por que MSE falha</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">Para um mesmo estado, frequentemente há <strong class="text-emerald-400">várias ações igualmente boas</strong> — contornar um obstáculo pela esquerda ou pela direita. Demonstradores diferentes escolhem caminhos diferentes. Se a política é treinada com <strong class="text-emerald-400">MSE</strong>, ela aprende a <strong class="text-emerald-400">média</strong> dessas ações, que pode cair exatamente no obstáculo (mode averaging). Por isso VLAs modernos usam cabeças <strong class="text-emerald-400">expressivas</strong> — difusão, flow matching ou tokens discretos — capazes de representar distribuições multimodais.</p> <div class="grid md:grid-cols-2 gap-6 mb-6"> <div class="dark:bg-emerald-900/20 light-bg-white rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Políticas expressivas</h4> <ul class="space-y-3 dark:text-gray-300 light-text-gray-700"> <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Difusão/flow capturam múltiplos modos.</span></li> <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Tokens discretos modelam distribuição categórica.</span></li> <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Escolhem um modo coerente, não a média.</span></li> </ul> </div> <div class="dark:bg-red-900/20 light-bg-white rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ MSE / regressão unimodal</h4> <ul class="space-y-3 dark:text-gray-300 light-text-gray-700"> <li class="flex gap-2"><span class="text-red-400">✗</span><span>Colapsa modos válidos na média.</span></li> <li class="flex gap-2"><span class="text-red-400">✗</span><span>Média pode ser uma ação inválida.</span></li> <li class="flex gap-2"><span class="text-red-400">✗</span><span>Trajetórias hesitantes/tremidas.</span></li> </ul> </div> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Multimodal actions</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Vários caminhos válidos.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Mode averaging</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Média que vira ação inválida.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Expressive policy</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Difusão/flow/tokens.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Ponte p/ M1.5</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Motiva diffusion policy.</p></div> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">5</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">🧹 Qualidade de dados: cobertura e diversidade</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">Em imitation learning, <strong class="text-emerald-400">dados &gt; arquitetura</strong>. O que importa não é volume bruto, mas <strong class="text-emerald-400">cobertura</strong> (estados raros e de recuperação representados), <strong class="text-emerald-400">diversidade</strong> (objetos, posições, iluminação, distratores) e consistência. Demos sub-ótimas ou contraditórias confundem a política; demos limpas e variadas generalizam. Um corpus pequeno mas diverso muitas vezes bate um grande mas redundante. Em 2026 a cobertura passou a vir também de <strong class="text-emerald-400">vídeo humano egocêntrico</strong>: segundo a Figure (set/2026), o pré-treino no dataset Index levou o sucesso zero-shot do Helix 2.5 de 9% para 56%; o EgoVerse (abr/2026) é um dataset aberto desse tipo, e a NVIDIA diz que o GR00T N1.7 usou 20.000+ horas de vídeo egocêntrico humano.</p> <div class="dark:bg-blue-900/20 light-bg-white rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📊 Eixos de qualidade</h3> <ul class="space-y-2 dark:text-gray-300 light-text-gray-700"> <li><strong>Cobertura</strong> — estados de borda e recuperação presentes.</li> <li><strong>Diversidade</strong> — objetos, fundos, posições e luz variados.</li> <li><strong>Consistência</strong> — estratégia coerente entre demos.</li> </ul> </div> <div class="dark:bg-primary/10 light-bg-gray-50 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3">⚡ Dica prática</h3> <p class="dark:text-gray-300 light-text-gray-700">Antes de coletar mais demos, audite as que tem: remova trajetórias com falhas silenciosas, balanceie objetos e adicione <strong class="text-primary">distratores</strong>. Cobertura intencional rende mais que mil repetições da mesma cena.</p> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Coverage</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Estados representados.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Diversity</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Variação de cenas e objetos.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Demo quality</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Ótimas &gt; sub-ótimas.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Distratores</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Objetos extras para robustez.</p></div> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center gap-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">6</span> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900">📏 Métricas: success rate e generalização</h2> </div> <p class="dark:text-gray-300 light-text-gray-700 mb-6 leading-relaxed">A métrica soberana é o <strong class="text-emerald-400">success rate</strong> — fração de tentativas que completam a tarefa. Mas um número alto em cenas de treino engana. O teste honesto mede <strong class="text-emerald-400">generalização em três eixos</strong>: objetos novos, posições/cenas novas e instruções reformuladas. Avalie sempre com <strong class="text-emerald-400">N tentativas suficientes</strong> e protocolos OOD (out-of-distribution), reportando intervalo de confiança. Em simulação, o <code>lerobot-eval</code> do LeRobot 0.6 roda LIBERO, Meta-World, RoboTwin 2.0, RoboCasa365 e outros; mas o LIBERO está saturado em 2026 (OpenVLA-OFT 97,1%, X-VLA 98,1%, MolmoAct 2 97,2%), então ele não separa mais os modelos de ponta.</p> <div class="dark:bg-dark-950 light-bg-gray-100 rounded-xl border border-dark-600 light-border-gray-200 p-5 mb-6 overflow-x-auto"> <pre class="font-mono text-sm dark:text-gray-300 light-text-gray-700"><code># Protocolo de avaliação honesto
 seen      = eval(policy, scenes_treino)      # baseline
 ood_obj   = eval(policy, objetos_novos)      # generaliza objeto?
 ood_pos   = eval(policy, posicoes_novas)     # generaliza cena?
 ood_instr = eval(policy, instrucoes_novas)   # generaliza linguagem?
-report(success_rate, n=50, ci=0.95)</code></pre>
-</div>
-<div class="bg-gradient-to-br dark:from-emerald-900/30 dark:to-dark-800 light-bg-white rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">💡 Nêo confie só no número de treino</h3>
-<p class="dark:text-gray-300 light-text-gray-700">Uma política pode, por exemplo, acertar quase tudo in-distribution e muito menos OOD. O valor de um VLA está justamente na generalizaçêo — meça os três eixos separadamente, ou estará otimizando a métrica errada.</p>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Success rate</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Métrica primária de tarefa.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">OOD eval</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Testar fora da distribuiçêo.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Eixos de generalizaçêo</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Objeto · cena · instruçêo.</p></div>
-<div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Intervalo de confiança</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Reportar variância.</p></div>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br dark:from-emerald-900/40 dark:to-dark-800 light-bg-white rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold dark:text-white light-text-gray-900 mb-6">✅ Resumo do módulo</h2>
-<div class="space-y-3 mb-8">
-<div class="flex gap-3"><span class="text-emerald-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">BC é o padrêo</strong><span class="dark:text-gray-400 light-text-gray-600"> — regressêo supervisionada estado→açêo, simples e escalável.</span></div></div>
-<div class="flex gap-3"><span class="text-emerald-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Distribution shift</strong><span class="dark:text-gray-400 light-text-gray-600"> — erro composto O(εT²) é a falha estrutural do BC.</span></div></div>
-<div class="flex gap-3"><span class="text-emerald-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">DAgger e dados</strong><span class="dark:text-gray-400 light-text-gray-600"> — correçêo on-policy e cobertura/diversidade definem o teto.</span></div></div>
-<div class="flex gap-3"><span class="text-emerald-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Multimodalidade</strong><span class="dark:text-gray-400 light-text-gray-600"> — MSE colapsa modos; políticas expressivas resolvem. Meça OOD.</span></div></div>
-</div>
-<div class="dark:bg-dark-900/50 light-bg-gray-50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-emerald-400 mb-1">Próximo módulo</h3><p class="dark:text-gray-300 light-text-gray-700">1.5 — Diffusion Policy e Flow Matching: as políticas expressivas que resolvem a multimodalidade.</p></div>
-<p class="text-xs dark:text-gray-400 light-text-gray-600 mb-6">Atualizado em out/2026.</p>
-<div class="flex flex-col sm:flex-row gap-4 justify-start">
-<a class="text-center px-6 py-3 dark:bg-dark-700 light-bg-gray-100 dark:text-gray-300 light-text-gray-700 rounded-lg font-semibold hover:opacity-90 transition" href="index.html">← Voltar à trilha</a>
-<a class="text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition" href="modulo-1-5.html">Próximo módulo →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-dark-600 light-border-gray-200">
-<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-<div class="flex items-center gap-2">
-<a class="font-bold dark:text-white light-text-gray-900 hover:text-emerald-400 transition-colors" href="../../">🦾 VLA Mastery</a>
-<span class="dark:text-gray-600 light-text-gray-400">|</span>
-<a class="text-sm text-sky-400 hover:text-sky-300 transition-colors" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<p class="text-sm dark:text-gray-500 light-text-gray-500">2026 ARCKHÉ. Todos os direitos reservados.</p>
-</div>
-</footer>
-<script>
-    (function () {
+report(success_rate, n=50, ci=0.95)</code></pre> </div> <div class="bg-gradient-to-br dark:from-emerald-900/30 dark:to-dark-800 light-bg-white rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-3">💡 Não confie só no número de treino</h3> <p class="dark:text-gray-300 light-text-gray-700">Uma política pode, por exemplo, acertar quase tudo in-distribution e muito menos OOD. O valor de um VLA está justamente na generalização — meça os três eixos separadamente, ou estará otimizando a métrica errada.</p> </div> <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6"> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Success rate</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Métrica primária de tarefa.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">OOD eval</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Testar fora da distribuição.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Eixos de generalização</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Objeto · cena · instrução.</p></div> <div class="dark:bg-dark-800 light-bg-gray-50 rounded-lg p-4 border border-dark-600 light-border-gray-200"><p class="text-sm font-semibold text-emerald-400 mb-1">Intervalo de confiança</p><p class="text-xs dark:text-gray-400 light-text-gray-600">Reportar variância.</p></div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br dark:from-emerald-900/40 dark:to-dark-800 light-bg-white rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold dark:text-white light-text-gray-900 mb-6">✅ Resumo do módulo</h2> <div class="space-y-3 mb-8"> <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">BC é o padrão</strong><span class="dark:text-gray-400 light-text-gray-600"> — regressão supervisionada estado→ação, simples e escalável.</span></div></div> <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Distribution shift</strong><span class="dark:text-gray-400 light-text-gray-600"> — erro composto O(εT²) é a falha estrutural do BC.</span></div></div> <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">DAgger e dados</strong><span class="dark:text-gray-400 light-text-gray-600"> — correção on-policy e cobertura/diversidade definem o teto.</span></div></div> <div class="flex gap-3"><span class="text-emerald-400 mt-0.5">✓</span><div><strong class="dark:text-white light-text-gray-900">Multimodalidade</strong><span class="dark:text-gray-400 light-text-gray-600"> — MSE colapsa modos; políticas expressivas resolvem. Meça OOD.</span></div></div> </div> <div class="dark:bg-dark-900/50 light-bg-gray-50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-emerald-400 mb-1">Próximo módulo</h3><p class="dark:text-gray-300 light-text-gray-700">1.5 — Diffusion Policy e Flow Matching: as políticas expressivas que resolvem a multimodalidade.</p></div> <p class="text-xs dark:text-gray-400 light-text-gray-600 mb-6">Atualizado em out/2026.</p> <div class="flex flex-col sm:flex-row gap-4 justify-start"> <a class="text-center px-6 py-3 dark:bg-dark-700 light-bg-gray-100 dark:text-gray-300 light-text-gray-700 rounded-lg font-semibold hover:opacity-90 transition" href="index.html">← Voltar à trilha</a> <a class="text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition" href="modulo-1-5.html">Próximo módulo →</a> </div> </div> </section> </main> <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-dark-600 light-border-gray-200"> <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4"> <div class="flex items-center gap-2"> <a class="font-bold dark:text-white light-text-gray-900 hover:text-emerald-400 transition-colors" href="../../">🦾 VLA Mastery</a> <span class="dark:text-gray-600 light-text-gray-400">|</span> <a class="text-sm text-sky-400 hover:text-sky-300 transition-colors" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <p class="text-sm dark:text-gray-500 light-text-gray-500">2026 ARCKHÉ. Todos os direitos reservados.</p> </div> </footer> <script> (function () {
       const html = document.documentElement;
       const storageKey = 'vla-mastery-theme';
       function setTheme(m){ if(m==='light'){html.classList.remove('dark');}else{html.classList.add('dark');} try{localStorage.setItem(storageKey,m);}catch{} }
@@ -379,7 +77,45 @@ report(success_rate, n=50, ci=0.95)</code></pre>
     }
     function openModal(id){ const m=document.getElementById(id); if(m){m.classList.remove('hidden');document.body.style.overflow='hidden';} }
     function closeModal(){ document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden')); document.body.style.overflow='auto'; }
-    document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); });
-  </script>
-</body>
-</html>
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
