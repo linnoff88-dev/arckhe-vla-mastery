@@ -9,4 +9,4 @@ Curso completo e avançado sobre modelos **Vision-Language-Action (VLA)** e IA I
 - Trilha 2 — Ferramentas e Aplicação Técnica (PyTorch, LeRobot 0.6, MuJoCo/Isaac, ROS 2 Lyrical, hardware, datasets)
 - Trilha 3 — Avançado e Estratégico (sim-to-real, humanoides/GR00T/Helix, arquiteturas híbridas, mercado de 2026, fronteira 2026-2030)
 
-Site: https://linnoff88-dev.github.io/arckhe-vla-mastery/ · Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-vla-mastery).
+Site: https://linnoff88-dev.github.io/arckhe-vla-mastery/ · Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-vla-mastery/).
